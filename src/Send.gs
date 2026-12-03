@@ -175,7 +175,8 @@ const SmsSender = {
             sheet.getRange(e.rowIndex, statusColIdx).setValue(t('status_sent'));
             sheet.getRange(e.rowIndex, errorColIdx).setValue('');
             sheet.getRange(e.rowIndex, msgIdColIdx).setValue(result.msgId);
-            logEntries.push({ phone: e.phone, message: message, status: t('status_sent'), msgId: result.msgId, credits: result.pointsCharged > 0 ? Math.round(result.pointsCharged / chunk.length) : 0 });
+            // 2026-12-03 22:07 +03: per-recipient credits keep 2 decimals (was Math.round to whole credits, so 2.5 logged 3), #2172
+            logEntries.push({ phone: e.phone, message: message, status: t('status_sent'), msgId: result.msgId, credits: result.pointsCharged > 0 ? Math.round(result.pointsCharged / chunk.length * 100) / 100 : 0 });
           });
           sentCount += chunk.length;
         } else {

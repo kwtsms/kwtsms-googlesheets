@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- The Logs sheet now shows decimal credits per recipient (for example 1.5) instead of rounding to a whole number. Copy the updated Send.gs into the Apps Script project.
+
 ## [1.0.2] - 2026-11-19
 
 ### Fixed
