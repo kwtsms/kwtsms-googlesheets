@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Sidebar colours now come from --kwtsms-* theme tokens (look unchanged; Sheets on the web has no dark theme) (2026-12-06 09:54 +03, #2225).
+
 ### Fixed
 - The Logs sheet now shows decimal credits per recipient (for example 1.5) instead of rounding to a whole number. Copy the updated Send.gs into the Apps Script project.
 

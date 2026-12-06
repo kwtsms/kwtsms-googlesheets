@@ -41,6 +41,16 @@
   --info: #79CCF2;
   --info-bg: #F0F8FF;
   --info-border: #BEE3F8;
+  /* 2026-12-06 09:55 +03: --kwtsms-* theme tokens, light values. Google Sheets web has no dark theme and the Apps Script sidebar gets no theme signal, so there is deliberately NO prefers-color-scheme block (the sidebar sits beside a light grid). To theme later, override these (and --bg, --text, ...) in one block. Brand orange stays. Why: tokens recipe. #2225 */
+  --kwtsms-on-primary: #fff;
+  --kwtsms-info-text: #2B6CB0;
+  --kwtsms-accent: #79CCF2;
+  --kwtsms-primary-darker: #D08000;
+  --kwtsms-knob: #fff;
+  --kwtsms-overlay: rgba(255,255,255,0.7);
+  --kwtsms-spinner-on-primary: rgba(255,255,255,0.3);
+  --kwtsms-spinner-track: rgba(67,67,69,0.15);
+  --kwtsms-spinner-brand: rgba(255,162,0,0.2);
 }
 
 html, body {
@@ -119,7 +129,7 @@ html, body {
 
 .lang-toggle:hover {
   background: var(--primary);
-  color: #fff;
+  color: var(--kwtsms-on-primary, #fff);
   border-color: var(--primary);
 }
 
@@ -136,7 +146,7 @@ html, body {
   gap: 6px;
   padding: 6px 14px;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  color: #fff;
+  color: var(--kwtsms-on-primary, #fff);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 11px;
@@ -196,7 +206,7 @@ html, body {
 .alert-info {
   background: var(--info-bg);
   border-color: var(--info-border);
-  color: #2B6CB0;
+  color: var(--kwtsms-info-text, #2B6CB0);
 }
 
 .alert-icon {
@@ -247,8 +257,8 @@ html, body {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 14px;
-  color: #FFFFFF;
-  background: #79CCF2;
+  color: var(--kwtsms-on-primary, #fff);
+  background: var(--kwtsms-accent, #79CCF2);
   padding: 8px 12px;
   margin-bottom: 14px;
   letter-spacing: -0.2px;
@@ -395,14 +405,14 @@ html, body {
 .btn-primary {
   width: 100%;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  color: #fff;
+  color: var(--kwtsms-on-primary, #fff);
   padding: 11px 16px;
   font-size: 13px;
   letter-spacing: 0.3px;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, #D08000 100%);
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--kwtsms-primary-darker, #D08000) 100%);
   box-shadow: var(--shadow-md);
 }
 
@@ -445,14 +455,14 @@ html, body {
   display: inline-block;
   width: 14px;
   height: 14px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: #fff;
+  border: 2px solid var(--kwtsms-spinner-on-primary, rgba(255,255,255,0.3));
+  border-top-color: var(--kwtsms-on-primary, #fff);
   border-radius: 50%;
   animation: spin 0.6s linear infinite;
 }
 
 .spinner-dark {
-  border-color: rgba(67,67,69,0.15);
+  border-color: var(--kwtsms-spinner-track, rgba(67,67,69,0.15));
   border-top-color: var(--text);
 }
 
@@ -471,7 +481,7 @@ html, body {
   gap: 5px;
   padding: 5px 12px;
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  color: #fff;
+  color: var(--kwtsms-on-primary, #fff);
   border-radius: var(--radius-pill);
   font-family: var(--font-heading);
   font-weight: 700;
@@ -561,7 +571,7 @@ html, body {
   height: 16px;
   inset-inline-start: 3px;
   bottom: 3px;
-  background: #fff;
+  background: var(--kwtsms-knob, #fff);
   border-radius: 50%;
   transition: all 0.3s ease;
   box-shadow: 0 1px 3px rgba(0,0,0,0.15);
@@ -696,7 +706,7 @@ html, body {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(255,255,255,0.7);
+  background: var(--kwtsms-overlay, rgba(255,255,255,0.7));
   z-index: 100;
   align-items: center;
   justify-content: center;
@@ -710,7 +720,7 @@ html, body {
   width: 28px;
   height: 28px;
   border-width: 3px;
-  border-color: rgba(255,162,0,0.2);
+  border-color: var(--kwtsms-spinner-brand, rgba(255,162,0,0.2));
   border-top-color: var(--primary);
 }
 
