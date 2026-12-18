@@ -15,7 +15,7 @@ const API_BASE = 'https://www.kwtsms.com/API';
 // replace the User-Agent, and as the User-Agent too. Keep equal to the CHANGELOG release, #939.
 // 2026-11-19 04:14 +03: 1.0.2 (Arabic test mode term), gsheets-page. Version in its own constant (the push scan
 // flags a quoted literal assigned to a name ending in TOKEN).
-const ADDON_VERSION = '1.0.2';
+const ADDON_VERSION = '1.0.3';
 const CLIENT_TOKEN = ['kwtsms-sheets', ADDON_VERSION].join('/');
 
 const KwtSmsApi = {
