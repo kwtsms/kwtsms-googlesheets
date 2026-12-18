@@ -6,7 +6,7 @@
  *
  * Unit tests use pure functions only (no API calls, no side effects).
  * API tests require valid credentials saved via Store and use test=1 so nothing is delivered.
- * 2026-10-22 15:36 +03: test=1 still holds credits until the queued test is deleted from the Sending Queue; the old "avoid charges" was wrong.
+ * test=1 still holds credits until the queued test is deleted from the Sending Queue; the old "avoid charges" was wrong.
  *
  * Related files: Phone.gs, Message.gs, Api.gs, Store.gs, i18n.gs
  */
@@ -35,9 +35,9 @@ function assert(condition, testName, detail) {
  * KWTSMS_TEST_NUMBER (965XXXXXXXX, Project Settings > Script Properties).
  * Returns null when unset or malformed; the caller logs SKIP. The value is never logged.
  *
- * 2026-11-05 11:27 +03: replaces a hard-coded sample Kuwait mobile (sample numbers belong to
+ * replaces a hard-coded sample Kuwait mobile (sample numbers belong to
  * real people). Mock-only values use 99912345678 (country code 999 is unassigned, nobody
- * holds it) with '999' added to the coverage fixtures as test data only, int-testnumber.
+ * holds it) with '999' added to the coverage fixtures as test data only.
  *
  * @returns {string|null}
  */
@@ -366,7 +366,7 @@ function testI18n() {
   );
 }
 
-// 2026-11-05 15:07 +03: offline check of the integration token sent with every API call, #939.
+// offline check of the integration token sent with every API call.
 function testClientToken() {
   Logger.log('--- testClientToken ---');
   assert(
@@ -407,7 +407,7 @@ function testApiSendTest() {
   const settings = Store.getSettings();
   const sender = settings.selectedSenderId || 'KWT-SMS';
 
-  // 2026-10-22 15:36 +03: corrected. test=1 queues the message without delivering it; its credits are held
+  // corrected. test=1 queues the message without delivering it; its credits are held
   // until you delete it from the Sending Queue in your kwtsms.com account.
   const number = testNumber_();
   if (!number) {
@@ -438,7 +438,7 @@ function runAllTests() {
   testMessageClean();
   testMessagePlaceholders();
   testI18n();
-  testClientToken(); // 2026-11-05 15:07 +03: #939
+  testClientToken();
 
   if (Store.isLoggedIn()) {
     Logger.log('--- API tests (credentials found) ---');

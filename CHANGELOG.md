@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+## [1.0.3] - 2026-12-20
+
+### Changed
+- Sidebar colours now come from --kwtsms-* theme tokens (look unchanged; Sheets on the web has no dark theme).
+- Section titles use dark text on the blue bar, easier to read.
+
+### Fixed
+- The Logs sheet now shows decimal credits per recipient (for example 1.5) instead of rounding to a whole number. Copy the updated Send.gs into the Apps Script project.
+
 ## [1.0.2] - 2026-11-19
 
 ### Fixed
