@@ -181,11 +181,13 @@ const SmsSender = {
           sentCount += chunk.length;
         } else {
           errors.push(result.error);
+          // "Not confirmed" rows may have been sent: kept apart from "Failed" so they are not sent twice.
+          const status = result.unknown ? t('status_unknown') : t('status_failed');
           chunk.forEach(function(e) {
-            sheet.getRange(e.rowIndex, statusColIdx).setValue(t('status_failed'));
+            sheet.getRange(e.rowIndex, statusColIdx).setValue(status);
             sheet.getRange(e.rowIndex, errorColIdx).setValue(result.error);
             sheet.getRange(e.rowIndex, msgIdColIdx).setValue('');
-            logEntries.push({ phone: e.phone, message: message, status: t('status_failed'), error: result.error });
+            logEntries.push({ phone: e.phone, message: message, status: status, error: result.error });
           });
           failedCount += chunk.length;
         }

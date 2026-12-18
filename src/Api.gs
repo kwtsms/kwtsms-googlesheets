@@ -41,18 +41,19 @@ const KwtSmsApi = {
         return { success: false, data: data, error: data.description || 'Unknown error' };
       }
 
+      // unknown: true = the request may have reached kwtSMS with no usable answer; send() must not say "try again".
       // Non-2xx without parseable API error
       if (code < 200 || code >= 300) {
-        return { success: false, data: null, error: 'Request failed. Please try again.' };
+        return { success: false, data: null, error: 'Request failed. Please try again.', unknown: true };
       }
 
       if (!data) {
-        return { success: false, data: null, error: 'Invalid response from API' };
+        return { success: false, data: null, error: 'Invalid response from API', unknown: true };
       }
 
       return { success: true, data: data, error: '' };
     } catch (e) {
-      return { success: false, data: null, error: e.message || 'Network error' };
+      return { success: false, data: null, error: e.message || 'Network error', unknown: true };
     }
   },
 
@@ -106,7 +107,10 @@ const KwtSmsApi = {
     payload.test = testMode ? 1 : 0;
     const result = this._request('send', payload);
     if (!result.success) {
-      return { success: false, msgId: '', numbers: 0, pointsCharged: 0, balanceAfter: 0, error: result.error };
+      // No answer is not a failure: the SMS may be queued, so the user checks before sending again.
+      const unknown = result.unknown === true;
+      return { success: false, unknown: unknown, msgId: '', numbers: 0, pointsCharged: 0, balanceAfter: 0,
+        error: unknown ? t('err_unknown_outcome') : result.error };
     }
     return {
       success: true,
